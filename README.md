@@ -40,6 +40,13 @@ uvicorn omnis_mock.main:app --reload   # http://localhost:8000
 pytest -v                              # w drugim terminalu
 ```
 
+## CI
+
+`.github/workflows/ci.yml` na każdym PR i pushu do `main`: `ruff check`, `black --check`, `pytest` (Python
+3.11–3.13) oraz zbudowanie obrazu z `Dockerfile` i `scripts/curl/run_all.sh` przeciwko niemu. CI niczego nie
+wdraża i **nie wstrzymuje** auto-deployu Render (`autoDeploy: true` w `render.yaml` wdraża każdy commit na
+`main`, także przy czerwonym CI).
+
 ## Ręczne testowanie API
 
 - **`scripts/curl/`** — gotowe skrypty `curl`, po jednym na endpoint/REQ z `docs/SPEC.md`, plus

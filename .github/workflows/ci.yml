@@ -1,0 +1,39 @@
+name: CI
+
+# Tylko testy - bez sekretów i bez wdrożenia (deploy robi Render z gałęzi main, patrz render.yaml).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check .
+      - run: black --check .
+      - run: pytest -v
+
+  docker-smoke:
+    # Ten sam obraz, który buduje Render, odpytany skryptami z scripts/curl/.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t omnis-mock .
+      - run: docker run -d --name omnis-mock -p 8000:8000 omnis-mock
+      - run: curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8000/healthz
+      - run: scripts/curl/run_all.sh
+      - if: failure()
+        run: docker logs omnis-mock
