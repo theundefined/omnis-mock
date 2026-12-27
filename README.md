@@ -43,9 +43,8 @@ pytest -v                              # w drugim terminalu
 ## CI
 
 `.github/workflows/ci.yml` na każdym PR i pushu do `main`: `ruff check`, `black --check`, `pytest` (Python
-3.11–3.13) oraz zbudowanie obrazu z `Dockerfile` i `scripts/curl/run_all.sh` przeciwko niemu. CI niczego nie
-wdraża i **nie wstrzymuje** auto-deployu Render (`autoDeploy: true` w `render.yaml` wdraża każdy commit na
-`main`, także przy czerwonym CI).
+3.11–3.13) oraz zbudowanie obrazu z `Dockerfile` i `scripts/curl/run_all.sh` przeciwko niemu. CI samo
+niczego nie wdraża: robi to Render po zielonym CI na `main` (`autoDeployTrigger: checksPass` w `render.yaml`).
 
 ## Ręczne testowanie API
 
