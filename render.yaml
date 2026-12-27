@@ -12,4 +12,4 @@ services:
         value: demo
       - key: DEMO_PASSWORD
         value: demo1234 # nie-sekret (patrz nagłówek pliku) — Render nie pozwala łączyć `value` z `sync: false`
-    autoDeploy: true
+    autoDeployTrigger: checksPass # wdrożenie z main dopiero po zielonym CI
